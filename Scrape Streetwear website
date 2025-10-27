@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scrape Streetwear</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+    <div class="logo">SCRAPE</div>
+    <nav>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="shop.html">Shop</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="cart.html">Cart</a></li>
+        </ul>
+    </nav>
+</header>
+
+<section class="hero">
+    <h1>Scrape Streetwear</h1>
+    <p>Unleash the outlaw in you.</p>
+    <a href="shop.html" class="btn">Shop Now</a>
+</section>
+
+<section class="featured">
+    <h2>Featured Styles</h2>
+    <div class="products" id="productGridHome"></div>
+</section>
+
+<footer>
+    <p>&copy; 2025 Scrape Streetwear | Follow us on social media</p>
+</footer>
+
+<script src="js/products.js"></script>
+<script>
+    // Render featured products on home page
+    const featuredGrid = document.getElementById('productGridHome');
+    products.forEach(product => {
+        const div = document.createElement('div');
+        div.className = 'product';
+        div.innerHTML = `<img src="${product.image}" alt="${product.name}">
+                         <h3>${product.name}</h3>
+                         <p>$${product.price}</p>
+                         <button onclick="addToCart(${product.id})">Add to Cart</button>`;
+        featuredGrid.appendChild(div);
+    });
+</script>
+<script src="js/cart.js"></script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shop - Scrape Streetwear</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+    <div class="logo">SCRAPE</div>
+    <nav>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="shop.html">Shop</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="cart.html">Cart</a></li>
+        </ul>
+    </nav>
+</header>
+
+<section class="shop">
+    <h1>Shop</h1>
+    <button onclick="viewCart()" class="btn">View Cart</button>
+    <div class="products" id="productGrid"></div>
+</section>
+
+<footer>
+    <p>&copy; 2025 Scrape Streetwear</p>
+</footer>
+
+<script src="js/products.js"></script>
+<script src="js/cart.js"></script>
+<script>
+    const productGrid = document.getElementById('productGrid');
+    products.forEach(product => {
+        const productDiv = document.createElement('div');
+        productDiv.className = 'product';
+        productDiv.innerHTML = `
+            <img src="${product.image}" alt="${product.name}">
+            <h3>${product.name}</h3>
+            <p>$${product.price}</p>
+            <button onclick="addToCart(${product.id})">Add to Cart</button>`;
+        productGrid.appendChild(productDiv);
+    });
+</script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About - Scrape Streetwear</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+    <div class="logo">SCRAPE</div>
+    <nav>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="shop.html">Shop</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="cart.html">Cart</a></li>
+        </ul>
+    </nav>
+</header>
+
+<section class="about">
+    <h1>About Scrape</h1>
+    <p>Scrape, meaning “scrape head”, is the outlaw spirit of Guyana brought into streetwear. Bold, edgy, and unapologetic – our designs speak to the streets and rebels everywhere.</p>
+</section>
+
+<footer>
+    <p>&copy; 2025 Scrape Streetwear</p>
+</footer>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact - Scrape Streetwear</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+    <div class="logo">SCRAPE</div>
+    <nav>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="shop.html">Shop</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="cart.html">Cart</a></li>
+        </ul>
+    </nav>
+</header>
+
+<section class="contact">
+    <h1>Contact Us</h1>
+    <form id="contactForm">
+        <input type="text" name="name" placeholder="Your Name" required>
+        <input type="email" name="email" placeholder="Your Email" required>
+        <textarea name="message" placeholder="Your Message" required></textarea>
+        <button type="submit">Send</button>
+    </form>
+</section>
+
+<footer>
+    <p>&copy; 2025 Scrape Streetwear</p>
+</footer>
+
+<script src="js/script.js"></script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cart - Scrape Streetwear</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+    <div class="logo">SCRAPE</div>
+    <nav>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="shop.html">Shop</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="cart.html">Cart</a></li>
+        </ul>
+    </nav>
+</header>
+
+<section class="cart-section">
+    <h1>Your Cart</h1>
+    <div id="cartItems"></div>
+    <h2 id="cartTotal"></h2>
+    <button onclick="checkout()" class="btn">Checkout</button>
+</section>
+
+<footer>
+    <p>&copy; 2025 Scrape Streetwear</p>
+</footer>
+
+<script src="js/products.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/cartPage.js"></script>
+</body>
+</html>
+@keyframes sprayFade {
+  0% {
+    opacity: 0;
+    transform: scale(1.2) rotate(-5deg);
+    filter: blur(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0);
+    filter: blur(0);
+  }
+}
+
+.hero h1, .logo {
+  animation: sprayFade 1.3s ease-out forwards;
+}
+document.getElementById('contactForm')?.addEventListener('submit', function(e){
+    e.preventDefault();
+    alert('Thanks for reaching out! We will contact you soon.');
+    this.reset();
+});
+const products = [
+    { id: 1, name: "Scrape Hoodie", price: 60, image: "images/hoodie-placeholder.jpg" },
+    { id: 2, name: "Skull Tee", price: 35, image: "images/skulltee-placeholder.jpg" },
+    { id: 3, name: "Flame Jacket", price: 80, image: "images/flamejacket-placeholder.jpg" },
+    { id: 4, name: "Graffiti Cap", price: 25, image: "images/cap-placeholder.jpg" }
+];
+let cart = [];
+
+function addToCart(productId) {
+    const product = products.find(p => p.id === productId);
+    if(product) {
+        cart.push(product);
+        alert(`${product.name} added to cart!`);
+        console.log(cart);
+    }
+}
+
+function viewCart() {
+    if(cart.length === 0){
+        alert("Cart is empty!");
+        return;
+    }
+    let summary = "Cart Items:\n";
+    cart.forEach((item,index)=>{
+        summary += `${index+1}. ${item.name} - $${item.price}\n`;
+    });
+    alert(summary);
+}
+function renderCart() {
+    const cartContainer = document.getElementById('cartItems');
+    const totalContainer = document.getElementById('cartTotal');
+
+    cartContainer.innerHTML = "";
+    if(cart.length === 0){
+        cartContainer.innerHTML = "<p>Your cart is empty!</p>";
+        totalContainer.innerText = "";
+        return;
+    }
+
+    let total = 0;
+    cart.forEach((item,index)=>{
+        total += item.price;
+        const itemDiv = document.createElement('div');
+        itemDiv.className = 'cart-item';
+        itemDiv.innerHTML = `
+            <p>${item.name} - $${item.price}</p>
+            <button onclick="removeFromCart(${index})">Remove</button>
+        `;
+        cartContainer.appendChild(itemDiv);
+    });
+
+    totalContainer.innerText = `Total: $${total}`;
+}
+
+function removeFromCart(index){
+    cart.splice(index,1);
+    renderCart();
+}
+
+function checkout(){
+    if(cart.length===0){
+        alert("Cart is empty!");
+        return;
+    }
+    alert("Checkout successful! Thank you for shopping with Scrape.");
+    cart = [];
+    renderCart();
+}
+
+document.addEventListener('DOMContentLoaded', renderCart);
